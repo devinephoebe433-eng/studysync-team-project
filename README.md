@@ -8,6 +8,12 @@ StudySync is a student productivity workspace for organizing assignments, deadli
 - Production: https://studysync-team-project-git-feature-task-pr-151c06-web-services4.vercel.app/
 - Specification: [docs/SPECIFICATION.md](docs/SPECIFICATION.md)
 
+## Product demo summary
+
+StudySync helps college students turn scattered deadlines and group responsibilities into one calm, actionable workspace. The intended users are students balancing several courses and project teams who need a quick answer to “what should I work on next?” without switching between a calendar, notes app, learning system, and group chat.
+
+The primary flow is to log in, review the dashboard’s live task and project summary, open **My tasks** to create or update work, and use **Group projects** to track shared progress. The value is a lower-friction planning loop: deadlines are visible, priorities are explicit, completion is measurable, and destructive actions require confirmation.
+
 ## Demo access
 
 The protected routes require a session cookie. Use the seeded demo account:
@@ -49,6 +55,11 @@ Authentication endpoints:
 - `POST /api/auth/logout` — clear the session cookie.
 - `GET /api/auth/me` — check authentication state.
 
+Workspace endpoints:
+
+- `GET /api/hello` — unauthenticated API health check for review and deployment validation.
+- `GET /api/dashboard` — authenticated aggregate of tasks, projects, and progress statistics consumed by the dashboard client.
+
 Task endpoints:
 
 - `GET /api/tasks` and `POST /api/tasks`
@@ -59,7 +70,7 @@ Project endpoints:
 - `GET /api/projects` and `POST /api/projects`
 - `GET /api/projects/:id`, `PATCH /api/projects/:id`, and `DELETE /api/projects/:id`
 
-The `/tasks`, `/projects`, and `/calendar` client views consume these protected APIs, demonstrating a client → Route Handler → typed data-layer flow.
+The `/`, `/tasks`, `/projects`, and `/calendar` client views consume protected APIs, demonstrating a client → Route Handler → typed data-layer flow. All API responses and component props use explicit TypeScript types.
 
 ## Team and workflow
 
@@ -67,7 +78,7 @@ This is an individual coursework project completed by **Nabugobero Devine**, who
 
 ## Known issues and opportunities
 
-- The current data adapter is an in-memory seeded store. A production release should connect `lib/data.ts` to a hosted relational database and add migrations.
+- The current data adapter is an in-memory seeded store so the coursework demo runs without external credentials. A production release should connect `lib/data.ts` to a hosted relational database and add migrations; records reset when the server process restarts.
 - Passwords are demo-only in this coursework build. Production authentication should hash passwords and use a managed identity provider or secure database-backed sessions.
 - Project member assignment and persistent collaboration are prepared in the data model but need a database and user relationship layer.
 - Lighthouse scores should be recorded from an incognito mobile audit before final submission.

@@ -10,6 +10,10 @@ export function findUser(email: string, password: string) {
   return users.find((user) => user.email === email.toLowerCase() && user.password === password)
 }
 
+export function findUserById(id: string) {
+  return users.find((user) => user.id === id)
+}
+
 export function createUser(name: string, email: string, password: string) {
   const normalizedEmail = email.toLowerCase()
   if (users.some((user) => user.email === normalizedEmail)) return undefined
@@ -20,7 +24,13 @@ export function createUser(name: string, email: string, password: string) {
 
 export async function getSession() {
   const cookieStore = await cookies()
-  return cookieStore.get(SESSION_COOKIE)?.value || null
+  const sessionId = cookieStore.get(SESSION_COOKIE)?.value
+  return sessionId && findUserById(sessionId) ? sessionId : null
+}
+
+export async function getCurrentUser() {
+  const sessionId = await getSession()
+  return sessionId ? findUserById(sessionId) ?? null : null
 }
 
 export function publicUser(user: User) {

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
-import { getSession } from '@/lib/auth'
+import { getCurrentUser, publicUser } from '@/lib/auth'
 
 export async function GET() {
-  const session = await getSession()
-  return NextResponse.json({ authenticated: Boolean(session) })
+  const user = await getCurrentUser()
+  return user ? NextResponse.json({ authenticated: true, user: publicUser(user) }) : NextResponse.json({ authenticated: false }, { status: 401 })
 }

@@ -21,12 +21,23 @@ export type Project = {
   status: ProjectStatus
 }
 
+export type DashboardData = {
+  tasks: Task[]
+  projects: Project[]
+  stats: {
+    activeTasks: number
+    completedTasks: number
+    highPriorityTasks: number
+    completionPercent: number
+  }
+}
+
 const tasks: Task[] = [
-  { id: 'task-1', title: 'Read chapter 4 and write notes', course: 'Human Biology', dueDate: '2026-11-24', priority: 'High', done: false },
-  { id: 'task-2', title: 'Submit wireframes for review', course: 'Web Design', dueDate: '2026-11-25', priority: 'Medium', done: false, projectId: 'project-2' },
-  { id: 'task-3', title: 'Problem set 06', course: 'Calculus II', dueDate: '2026-11-27', priority: 'Low', done: true },
-  { id: 'task-4', title: 'Draft research methods proposal', course: 'Social Science 204', dueDate: '2026-11-28', priority: 'High', done: false, projectId: 'project-1' },
-  { id: 'task-5', title: 'Prepare group presentation outline', course: 'WDD 430', dueDate: '2026-11-30', priority: 'Medium', done: false, projectId: 'project-2' },
+  { id: 'task-1', title: 'Read chapter 4 and write notes', course: 'Human Biology', dueDate: '2026-12-08', priority: 'High', done: false },
+  { id: 'task-2', title: 'Submit wireframes for review', course: 'Web Design', dueDate: '2026-12-09', priority: 'Medium', done: false, projectId: 'project-2' },
+  { id: 'task-3', title: 'Problem set 06', course: 'Calculus II', dueDate: '2026-12-11', priority: 'Low', done: true },
+  { id: 'task-4', title: 'Draft research methods proposal', course: 'Social Science 204', dueDate: '2026-12-12', priority: 'High', done: false, projectId: 'project-1' },
+  { id: 'task-5', title: 'Prepare group presentation outline', course: 'WDD 430', dueDate: '2026-12-14', priority: 'Medium', done: false, projectId: 'project-2' },
 ]
 
 const projects: Project[] = [
@@ -71,4 +82,19 @@ export function deleteProject(id: string) {
   if (index < 0) return false
   projects.splice(index, 1)
   return true
+}
+
+export function getDashboard(): DashboardData {
+  const currentTasks = listTasks()
+  const completedTasks = currentTasks.filter((task) => task.done).length
+  return {
+    tasks: currentTasks,
+    projects: listProjects(),
+    stats: {
+      activeTasks: currentTasks.length - completedTasks,
+      completedTasks,
+      highPriorityTasks: currentTasks.filter((task) => !task.done && task.priority === 'High').length,
+      completionPercent: currentTasks.length ? Math.round((completedTasks / currentTasks.length) * 100) : 0,
+    },
+  }
 }
